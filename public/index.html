@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Live Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-mark">W</div>
+            <span>Weatherly</span>
+        </div>
+        <nav>
+            <button class="nav-item active" data-view="overview">
+                <span class="nav-icon">⌂</span> Overview
+            </button>
+            <button class="nav-item" data-view="readings">
+                <span class="nav-icon">▥</span> Readings
+            </button>
+        </nav>
+        <div class="station-info">
+            <span class="station-dot"></span>
+            <div>
+                <small>Station</small>
+                <strong>Delhi, IN</strong>
+            </div>
+        </div>
+    </aside>
+
+    <main>
+        <header>
+            <div>
+                <p class="eyebrow">LOCAL WEATHER NETWORK</p>
+                <h1 id="pageTitle">Weather Overview</h1>
+            </div>
+            <div class="header-actions">
+                <div class="live-pill"><span></span> Live</div>
+                <div class="clock">
+                    <strong id="clockTime">--:--</strong>
+                    <span id="clockDate">Loading</span>
+                </div>
+                <button class="icon-button" id="themeButton" title="Toggle theme">◐</button>
+            </div>
+        </header>
+
+        <section id="overviewView" class="view active">
+            <div class="metric-grid">
+                <article class="metric-card temperature-card">
+                    <div class="metric-top">
+                        <div class="metric-icon">🌡</div>
+                        <span class="trend" id="tempTrend">Live</span>
+                    </div>
+                    <p>Temperature</p>
+                    <h2><span id="temperatureValue">--</span><small>°C</small></h2>
+                    <div class="mini-status">Feels comfortable</div>
+                </article>
+                <article class="metric-card humidity-card">
+                    <div class="metric-top">
+                        <div class="metric-icon">💧</div>
+                        <span class="trend">Live</span>
+                    </div>
+                    <p>Humidity</p>
+                    <h2><span id="humidityValue">--</span><small>%</small></h2>
+                    <div class="progress"><span id="humidityBar"></span></div>
+                </article>
+                <article class="metric-card wind-card">
+                    <div class="metric-top">
+                        <div class="metric-icon">≋</div>
+                        <span class="trend">Live</span>
+                    </div>
+                    <p>Wind Speed</p>
+                    <h2><span id="windValue">--</span><small>km/h</small></h2>
+                    <div class="mini-status" id="windStatus">Calm conditions</div>
+                </article>
+            </div>
+
+            <div class="dashboard-grid">
+                <article class="panel chart-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">TEMPERATURE</p>
+                            <h3>Recent trend</h3>
+                        </div>
+                        <select id="chartMetric" aria-label="Chart metric">
+                            <option value="temperature">Temperature</option>
+                            <option value="humidity">Humidity</option>
+                            <option value="windSpeed">Wind speed</option>
+                        </select>
+                    </div>
+                    <canvas id="trendChart"></canvas>
+                </article>
+
+                <article class="panel add-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">NEW READING</p>
+                            <h3>Add weather data</h3>
+                        </div>
+                    </div>
+                    <form id="weatherForm">
+                        <label for="temperature">Temperature °C
+                            <input type="number" id="temperature" step="0.1" min="-50" max="60" required placeholder="25.0">
+                        </label>
+                        <label for="humidity">Humidity %
+                            <input type="number" id="humidity" step="0.1" min="0" max="100" required placeholder="60">
+                        </label>
+                        <label for="windSpeed">Wind km/h
+                            <input type="number" id="windSpeed" step="0.1" min="0" max="300" required placeholder="12">
+                        </label>
+                        <button type="submit" class="primary-button">Add reading <span>→</span></button>
+                    </form>
+                    <p id="message"></p>
+                </article>
+            </div>
+
+            <article class="panel recent-panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">ACTIVITY</p>
+                        <h3>Latest readings</h3>
+                    </div>
+                    <button class="text-button" id="viewAllButton">View all →</button>
+                </div>
+                <div id="readingList" class="reading-list"></div>
+            </article>
+        </section>
+
+        <section id="readingsView" class="view">
+            <article class="panel full-table">
+                <div class="table-toolbar">
+                    <div>
+                        <p class="eyebrow">HISTORY</p>
+                        <h3>All weather readings</h3>
+                    </div>
+                    <div class="toolbar-actions">
+                        <input type="search" id="searchInput" placeholder="Search readings">
+                        <button class="primary-button small" id="refreshButton">Refresh</button>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Recorded</th>
+                                <th>Temperature</th>
+                                <th>Humidity</th>
+                                <th>Wind</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="readingsTable"></tbody>
+                    </table>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
